@@ -1,0 +1,213 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Onest', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --radius-xl: calc(var(--radius) + 4px);
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    /* Toolora additions */
+    --color-surface: var(--surface);
+    --color-surface-foreground: var(--surface-foreground);
+    --color-brand: var(--brand);
+    --color-brand-foreground: var(--brand-foreground);
+    --color-brand-muted: var(--brand-muted);
+    --color-highlight: var(--highlight);
+    --color-highlight-soft: var(--highlight-soft);
+    --color-highlight-soft-foreground: var(--highlight-soft-foreground);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+ * Palette
+ *
+ * --primary     deep teal, for main actions
+ * --secondary   mid teal, for links and focus rings
+ * --surface     pale teal, for panels that sit on the page background
+ * --brand       deep teal areas with white text, such as the footer
+ * --highlight   lime, for small marks only. Never use it for text on white.
+ *
+ * shadcn/ui uses --accent for hover backgrounds, so it is pale teal here and
+ * the lime lives in --highlight.
+ */
+:root {
+    --background: #ffffff;
+    --foreground: #17212b;
+    --card: #ffffff;
+    --card-foreground: #17212b;
+    --popover: #ffffff;
+    --popover-foreground: #17212b;
+    --primary: #164e63;
+    --primary-foreground: #ffffff;
+    --secondary: #0e7490;
+    --secondary-foreground: #ffffff;
+    --muted: #f3f8f9;
+    --muted-foreground: #64748b;
+    --accent: #e7f4f5;
+    --accent-foreground: #164e63;
+    --destructive: #b42318;
+    --destructive-foreground: #b42318;
+    --border: #dbe6e9;
+    --input: #b4c6cc;
+    --ring: #0e7490;
+    --surface: #e7f4f5;
+    --surface-foreground: #3d4f5e;
+    --brand: #164e63;
+    --brand-foreground: #ffffff;
+    --brand-muted: #b8d3db;
+    --highlight: #84cc16;
+    --highlight-soft: #d9f99d;
+    --highlight-soft-foreground: #2f4a10;
+    --chart-1: #164e63;
+    --chart-2: #0e7490;
+    --chart-3: #84cc16;
+    --chart-4: #64748b;
+    --chart-5: #d9f99d;
+    --radius: 0.75rem;
+    --sidebar: #f3f8f9;
+    --sidebar-foreground: #17212b;
+    --sidebar-primary: #164e63;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #e7f4f5;
+    --sidebar-accent-foreground: #164e63;
+    --sidebar-border: #dbe6e9;
+    --sidebar-ring: #0e7490;
+}
+
+.dark {
+    --background: #0b171d;
+    --foreground: #e4eef1;
+    --card: #11222a;
+    --card-foreground: #e4eef1;
+    --popover: #11222a;
+    --popover-foreground: #e4eef1;
+    --primary: #8ed3e2;
+    --primary-foreground: #0b171d;
+    --secondary: #5fb9ce;
+    --secondary-foreground: #0b171d;
+    --muted: #14272f;
+    --muted-foreground: #9bb0ba;
+    --accent: #1a323c;
+    --accent-foreground: #e4eef1;
+    --destructive: #f0857b;
+    --destructive-foreground: #f0857b;
+    --border: #223d48;
+    --input: #3a5965;
+    --ring: #5fb9ce;
+    --surface: #10252e;
+    --surface-foreground: #b3c5cd;
+    --brand: #103543;
+    --brand-foreground: #ffffff;
+    --brand-muted: #a9c6cf;
+    --highlight: #84cc16;
+    --highlight-soft: #2b4214;
+    --highlight-soft-foreground: #d9f99d;
+    --chart-1: #8ed3e2;
+    --chart-2: #5fb9ce;
+    --chart-3: #84cc16;
+    --chart-4: #9bb0ba;
+    --chart-5: #d9f99d;
+    --sidebar: #11222a;
+    --sidebar-foreground: #e4eef1;
+    --sidebar-primary: #8ed3e2;
+    --sidebar-primary-foreground: #0b171d;
+    --sidebar-accent: #1a323c;
+    --sidebar-accent-foreground: #e4eef1;
+    --sidebar-border: #223d48;
+    --sidebar-ring: #5fb9ce;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply text-balance;
+    }
+
+    /* Native controls follow the palette without custom widgets. */
+    input[type='range'],
+    input[type='radio'] {
+        accent-color: var(--primary);
+    }
+
+    ::selection {
+        background: var(--highlight-soft);
+        color: var(--highlight-soft-foreground);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+/* The page's usual width and side padding. */
+@utility page-width {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
